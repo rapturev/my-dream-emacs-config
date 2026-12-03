@@ -1,5 +1,6 @@
 ;;; -*- lexical-binding: t; -*-
 
+
 (defun my/reload-init-file ()
   (interactive)
   (load-file user-init-file))
@@ -58,13 +59,19 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("26e644fb119d4f5e4b576bae0e37e949721cb43ca6d234c9318208bad2b77cf6"
+   '("b5fd9c7429d52190235f2383e47d340d7ff769f141cd8f9e7a4629a81abc6b19"
+     "e4a702e262c3e3501dfe25091621fe12cd63c7845221687e36a79e17cf3a67e0"
+     "a6920ee8b55c441ada9a19a44e9048be3bfb1338d06fc41bce3819ac22e4b5a1"
+     "3061706fa92759264751c64950df09b285e3a2d3a9db771e99bcbb2f9b470037"
+     "7de64ff2bb2f94d7679a7e9019e23c3bf1a6a04ba54341c36e7cf2d2e56e2bcc"
+     "7c3d62a64bafb2cc95cd2de70f7e4446de85e40098ad314ba2291fc07501b70c"
+     "26e644fb119d4f5e4b576bae0e37e949721cb43ca6d234c9318208bad2b77cf6"
      default))
  '(helm-minibuffer-history-key "M-p")
  '(package-selected-packages
-   '(cider clojure-mode doom-modeline doom-themes eclipse-theme evil
-	   evil-collection go-mode helm kotlin-mode kotlin-ts-mode
-	   marginalia)))
+   '(cider clojure-mode dashboard doom-modeline doom-themes eclipse-theme
+	   evil evil-collection go-mode helm kotlin-mode
+	   kotlin-ts-mode marginalia)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -79,7 +86,7 @@
 (use-package eclipse-theme
   :ensure t)
 
-(load-theme 'eclipse)
+(load-theme 'doom-Iosvkem)
 
 ; ++===========================================================++
 
@@ -204,3 +211,29 @@
   :ensure t
   :mode ("\\.kt\\'" "\\.kts\\'")
   :hook (kotlin-ts-mode . eglot-ensure))
+
+; ++===========================================================++
+
+(use-package dashboard
+  :ensure t
+  :config
+  ;; Enable startup hook to open the dashboard automatically
+  (dashboard-setup-startup-hook)
+  
+  ;; Set the title and banner
+  (setq dashboard-banner-logo-title "Welcome to Emacs")
+  ;; Use the built-in Emacs logo banner (or choose 'official)
+  (setq dashboard-startup-banner 'official)
+  
+  ;; Content configuration: choose widgets and item limits
+  (setq dashboard-items '((recents  . 15)
+                          (bookmarks . 5)
+                          (projects . 5)
+                          (agenda . 5)))
+  
+  ;; Project backend ('project-el is built-in, 'projectile is optional)
+  (setq dashboard-projects-backend 'project-el)
+  
+  ;; UI Styling adjustments
+  (setq dashboard-center-content t)
+  (setq dashboard-show-shortcuts t))
