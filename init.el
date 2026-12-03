@@ -19,6 +19,8 @@
 
 (menu-bar-mode -1)
 
+(set-face-attribute 'default nil :font "Cascadia Code NF" :height 120)
+
 (setq display-line-numbers-type 'relative)
 (column-number-mode)
 (global-display-line-numbers-mode t)
@@ -59,7 +61,10 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("b5fd9c7429d52190235f2383e47d340d7ff769f141cd8f9e7a4629a81abc6b19"
+   '("4594d6b9753691142f02e67b8eb0fda7d12f6cc9f1299a49b819312d6addad1d"
+     "4990532659bb6a285fee01ede3dfa1b1bdf302c5c3c8de9fad9b6bc63a9252f7"
+     "dd4582661a1c6b865a33b89312c97a13a3885dc95992e2e5fc57456b4c545176"
+     "b5fd9c7429d52190235f2383e47d340d7ff769f141cd8f9e7a4629a81abc6b19"
      "e4a702e262c3e3501dfe25091621fe12cd63c7845221687e36a79e17cf3a67e0"
      "a6920ee8b55c441ada9a19a44e9048be3bfb1338d06fc41bce3819ac22e4b5a1"
      "3061706fa92759264751c64950df09b285e3a2d3a9db771e99bcbb2f9b470037"
@@ -86,7 +91,7 @@
 (use-package eclipse-theme
   :ensure t)
 
-(load-theme 'doom-Iosvkem)
+(load-theme 'doom-tokyo-night)
 
 ; ++===========================================================++
 
